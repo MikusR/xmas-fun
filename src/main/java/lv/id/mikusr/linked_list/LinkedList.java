@@ -32,6 +32,22 @@ public class LinkedList {
         node.setNext(newNode);
     }
 
+    public Node removeLast() {
+        Node node = getHead();
+        if (node == null) {
+            return null;
+        }
+        Node previous = node;
+        Node next = node.getNext();
+        while (next != null) {
+            previous = node;
+            node = next;
+            next = node.getNext();
+        }
+        previous.setNext(null);
+        return node;
+    }
+
     public void printValues() {
         Node node = getHead();
         if (node == null) {

@@ -12,5 +12,9 @@ public class Cli {
         linkedList.add(43);
         linkedList.add(42);
         linkedList.printValues();
+        System.out.println("removed: " + linkedList.removeLast().getVal());
+        linkedList.printValues();
+        System.out.println("removed: " + linkedList.removeLast().getVal());
+        linkedList.printValues();
     }
 }
