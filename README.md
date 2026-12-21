@@ -1,8 +1,7 @@
 # Xmas-Tasks
 
 1. [ ] Implement a Linked List
-   you have to create a singly linked list in Java with basic functionalities like insertion, deletion, traversal, and
-   searching
+   you have to create a singly linked list in Java with basic functionalities like insertion, deletion, traversal, and searching
    
    https://www.geeksforgeeks.org/implementing-a-linked-list-in-java-using-class/
    
