@@ -1,7 +1,7 @@
 package lv.id.mikusr.linked_list;
 
 public class LinkedList {
-    Node head;
+    private Node head;
 
     public LinkedList(Node head) {
         this.head = head;

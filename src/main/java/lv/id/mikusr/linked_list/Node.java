@@ -1,8 +1,8 @@
 package lv.id.mikusr.linked_list;
 
 public class Node {
-    int val;
-    Node next;
+    private int val;
+    private Node next;
 
     public Node() {
     }
