@@ -52,10 +52,27 @@ public class LinkedList {
         Node node = getHead();
         if (node == null) {
             System.out.println("no head");
+            return;
         }
         while (node != null) {
             System.out.println(node.getVal());
             node = node.getNext();
         }
+    }
+
+    public void find(int value) {
+        Node node = getHead();
+        if (node == null) {
+            System.out.println("no head");
+            return;
+        }
+        while (node != null) {
+            if (node.getVal() == value) {
+                System.out.println("Value: " + value + " found in node: " + node.hashCode());
+                return;
+            }
+            node = node.getNext();
+        }
+        System.out.println("Value: " + value + " not found");
     }
 }

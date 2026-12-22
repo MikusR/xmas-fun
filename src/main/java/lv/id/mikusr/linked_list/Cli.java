@@ -11,6 +11,8 @@ public class Cli {
         linkedList.getHead().setNext(new Node(2));
         linkedList.add(43);
         linkedList.add(42);
+        linkedList.find(2);
+        linkedList.find(52);
         linkedList.printValues();
         System.out.println("removed: " + linkedList.removeLast().getVal());
         linkedList.printValues();
