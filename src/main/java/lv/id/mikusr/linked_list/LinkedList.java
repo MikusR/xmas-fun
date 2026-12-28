@@ -3,10 +3,6 @@ package lv.id.mikusr.linked_list;
 public class LinkedList {
     private Node head;
 
-    public LinkedList(Node head) {
-        this.head = head;
-    }
-
     public LinkedList() {
         this.head = null;
     }
@@ -74,5 +70,18 @@ public class LinkedList {
             node = node.getNext();
         }
         System.out.println("Value: " + value + " not found");
+    }
+
+    public int getSize() {
+        int size = 0;
+        Node node = getHead();
+        if (node == null) {
+            return size;
+        }
+        while (node != null) {
+            size += 1;
+            node = node.getNext();
+        }
+        return size;
     }
 }
