@@ -28,17 +28,46 @@ public class LinkedList {
         node.setNext(newNode);
     }
 
+    public Node removeAt(int index) {
+        if (index < 0) {
+            throw new IndexOutOfBoundsException("Index < 0");
+        }
+        Node node = getHead();
+        int counter = 0;
+        if (node == null) {
+            throw new IndexOutOfBoundsException("List is empty");
+        }
+        if (index == 0) {
+            this.setHead(node.getNext());
+            node.setNext(null);
+            return node;
+        }
+        Node previous = node;
+        while (node != null) {
+            if (counter == index) {
+                previous.setNext(node.getNext());
+                node.setNext(null);
+                return node;
+            }
+            counter += 1;
+            previous = node;
+            node = node.getNext();
+        }
+        throw new IndexOutOfBoundsException("No node at index: " + index);
+    }
+
+//    can be simplified to
+//            return removeAt(getSize()-1);
+//    at the cost of walking the list twice
     public Node removeLast() {
         Node node = getHead();
         if (node == null) {
             return null;
         }
         Node previous = node;
-        Node next = node.getNext();
-        while (next != null) {
+        while (node.getNext() != null) {
             previous = node;
-            node = next;
-            next = node.getNext();
+            node = node.getNext();
         }
         previous.setNext(null);
         return node;

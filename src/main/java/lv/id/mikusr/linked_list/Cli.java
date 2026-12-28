@@ -13,16 +13,20 @@ public class Cli {
         linkedList.add(43);
         linkedList.add(42);
         System.out.println(linkedList.values());
+        linkedList.removeAt(0);
+        System.out.println(linkedList.values());
         printFindResult(linkedList, 2);
         printFindResult(linkedList, 52);
         printValueAtIndex(linkedList, 3);
         printSize(linkedList);
+        System.out.println(linkedList.values());
         System.out.println("removed: " + linkedList.removeLast().getVal());
         System.out.println(linkedList.values());
 
         printValueAtIndex(linkedList, 3);
 
         printSize(linkedList);
+        System.out.println(linkedList.values());
         System.out.println("removed: " + linkedList.removeLast().getVal());
         System.out.println(linkedList.values());
         printSize(linkedList);
