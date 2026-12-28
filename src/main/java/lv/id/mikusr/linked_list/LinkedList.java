@@ -44,32 +44,54 @@ public class LinkedList {
         return node;
     }
 
-    public void printValues() {
+    public String values() {
         Node node = getHead();
+        StringBuilder values = new StringBuilder();
+        int index = 0;
         if (node == null) {
-            System.out.println("no head");
-            return;
+            return "Empty";
         }
         while (node != null) {
-            System.out.println(node.getVal());
+            if (index > 0) {
+                values.append(", ");
+            }
+            values.append("[").append(index).append("]=").append(node.getVal());
+            index += 1;
             node = node.getNext();
         }
+        return values.toString();
     }
 
-    public void find(int value) {
+    public int get(int index) {
         Node node = getHead();
-        if (node == null) {
-            System.out.println("no head");
-            return;
+        int counter = 0;
+
+        if (index < 0) {
+            throw new IndexOutOfBoundsException("Index < 0");
         }
+
         while (node != null) {
-            if (node.getVal() == value) {
-                System.out.println("Value: " + value + " found in node: " + node.hashCode());
-                return;
+            if (counter == index) {
+                return node.getVal();
             }
+            counter += 1;
             node = node.getNext();
         }
-        System.out.println("Value: " + value + " not found");
+        throw new IndexOutOfBoundsException("No node at index: " + index);
+    }
+
+    public int find(int value) {
+        Node node = getHead();
+        int index = 0;
+
+        while (node != null) {
+            if (node.getVal() == value) {
+                return index;
+            }
+            index += 1;
+            node = node.getNext();
+        }
+        return -1;
     }
 
     public int getSize() {
