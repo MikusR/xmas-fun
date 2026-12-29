@@ -1,38 +1,40 @@
 package lv.id.mikusr.linked_list;
 
-public class LinkedList {
-    private Node head;
+import java.util.Objects;
+
+public class LinkedList<T> {
+    private Node<T> head;
 
     public LinkedList() {
         this.head = null;
     }
 
-    public void setHead(Node head) {
+    public void setHead(Node<T> head) {
         this.head = head;
     }
 
-    public Node getHead() {
+    public Node<T> getHead() {
         return this.head;
     }
 
-    public void add(int val) {
-        Node newNode = new Node(val);
+    public void add(T val) {
+        Node<T> newNode = new Node<T>(val);
         if (this.getHead() == null) {
             this.setHead(newNode);
             return;
         }
-        Node node = getHead();
+        Node<T> node = getHead();
         while (node.getNext() != null) {
             node = node.getNext();
         }
         node.setNext(newNode);
     }
 
-    public Node removeAt(int index) {
+    public Node<T> removeAt(int index) {
         if (index < 0) {
             throw new IndexOutOfBoundsException("Index < 0");
         }
-        Node node = getHead();
+        Node<T> node = getHead();
         int counter = 0;
         if (node == null) {
             throw new IndexOutOfBoundsException("List is empty");
@@ -42,7 +44,7 @@ public class LinkedList {
             node.setNext(null);
             return node;
         }
-        Node previous = node;
+        Node<T> previous = node;
         while (node != null) {
             if (counter == index) {
                 previous.setNext(node.getNext());
@@ -56,15 +58,12 @@ public class LinkedList {
         throw new IndexOutOfBoundsException("No node at index: " + index);
     }
 
-//    can be simplified to
-//            return removeAt(getSize()-1);
-//    at the cost of walking the list twice
-    public Node removeLast() {
-        Node node = getHead();
+    public Node<T> removeLast() {
+        Node<T> node = getHead();
         if (node == null) {
             return null;
         }
-        Node previous = node;
+        Node<T> previous = node;
         while (node.getNext() != null) {
             previous = node;
             node = node.getNext();
@@ -74,7 +73,7 @@ public class LinkedList {
     }
 
     public String values() {
-        Node node = getHead();
+        Node<T> node = getHead();
         StringBuilder values = new StringBuilder();
         int index = 0;
         if (node == null) {
@@ -91,8 +90,8 @@ public class LinkedList {
         return values.toString();
     }
 
-    public int get(int index) {
-        Node node = getHead();
+    public T get(int index) {
+        Node<T> node = getHead();
         int counter = 0;
 
         if (index < 0) {
@@ -109,12 +108,12 @@ public class LinkedList {
         throw new IndexOutOfBoundsException("No node at index: " + index);
     }
 
-    public int find(int value) {
-        Node node = getHead();
+    public int find(T value) {
+        Node<T> node = getHead();
         int index = 0;
 
         while (node != null) {
-            if (node.getVal() == value) {
+            if (Objects.equals(node.getVal(), value)) {
                 return index;
             }
             index += 1;
@@ -125,7 +124,7 @@ public class LinkedList {
 
     public int getSize() {
         int size = 0;
-        Node node = getHead();
+        Node<T> node = getHead();
         if (node == null) {
             return size;
         }

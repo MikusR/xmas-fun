@@ -2,10 +2,11 @@ package lv.id.mikusr.linked_list;
 
 public class Cli {
     public static void main(String[] args) {
-        LinkedList linkedList = new LinkedList();
+        LinkedList<Integer> linkedList = new LinkedList<>();
+        LinkedList<String> slist = new LinkedList<>();
         printSize(linkedList);
         System.out.println(linkedList.values());
-        Node node1 = new Node();
+        Node<Integer> node1 = new Node<>();
         node1.setVal(3);
         System.out.println(linkedList.values());
         linkedList.setHead(node1);
@@ -30,13 +31,18 @@ public class Cli {
         removeAndPrintValue(linkedList, linkedList.getSize()-1);
         System.out.println(linkedList.values());
         printSize(linkedList);
+        slist.add("One");
+        slist.add("Two");
+        printSize(slist);
+        System.out.println(slist.values());
+        printFindResult(slist, "Two");
     }
 
-    private static void printSize(LinkedList list) {
+    private static void printSize(LinkedList<?> list) {
         System.out.println("Size: " + list.getSize());
     }
 
-    private static void printFindResult(LinkedList list, int value) {
+    private static <T> void printFindResult(LinkedList<T> list, T value) {
         int result = list.find(value);
         if (result == -1) {
             System.out.println(value + " not found");
@@ -45,7 +51,7 @@ public class Cli {
         System.out.println(value + " found at " + result);
     }
 
-    private static void printValueAtIndex(LinkedList list, int index) {
+    private static void printValueAtIndex(LinkedList<?> list, int index) {
         try {
             System.out.println("Element at index: " + index + " = " + list.get(index));
         } catch (IndexOutOfBoundsException error) {
@@ -53,7 +59,7 @@ public class Cli {
         }
     }
 
-    private static void removeAndPrintValue(LinkedList list, int index) {
+    private static void removeAndPrintValue(LinkedList<?> list, int index) {
         try {
             System.out.println("removed: " + list.removeAt(index).getVal());
         } catch (IndexOutOfBoundsException error) {

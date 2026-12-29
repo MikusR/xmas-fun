@@ -1,29 +1,29 @@
 package lv.id.mikusr.linked_list;
 
-public class Node {
-    private int val;
-    private Node next;
+public class Node<T> {
+    private T val;
+    private Node<T> next;
 
     public Node() {
     }
 
-    public Node(int val) {
+    public Node(T val) {
         setVal(val);
     }
 
-    public void setVal(int val) {
+    public void setVal(T val) {
         this.val = val;
     }
 
-    public int getVal() {
+    public T getVal() {
         return this.val;
     }
 
-    public void setNext(Node next) {
+    public void setNext(Node<T> next) {
         this.next = next;
     }
 
-    public Node getNext() {
+    public Node<T> getNext() {
         return this.next;
     }
 }
