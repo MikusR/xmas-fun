@@ -13,21 +13,21 @@ public class Cli {
         linkedList.add(43);
         linkedList.add(42);
         System.out.println(linkedList.values());
-        linkedList.removeAt(0);
+        removeAndPrintValue(linkedList, 0);
         System.out.println(linkedList.values());
         printFindResult(linkedList, 2);
         printFindResult(linkedList, 52);
         printValueAtIndex(linkedList, 3);
         printSize(linkedList);
         System.out.println(linkedList.values());
-        System.out.println("removed: " + linkedList.removeLast().getVal());
+        removeAndPrintValue(linkedList, 2);
         System.out.println(linkedList.values());
 
         printValueAtIndex(linkedList, 3);
 
         printSize(linkedList);
         System.out.println(linkedList.values());
-        System.out.println("removed: " + linkedList.removeLast().getVal());
+        removeAndPrintValue(linkedList, linkedList.getSize());
         System.out.println(linkedList.values());
         printSize(linkedList);
     }
@@ -49,7 +49,15 @@ public class Cli {
         try {
             System.out.println("Element at index: " + index + " = " + list.get(index));
         } catch (IndexOutOfBoundsException error) {
-            System.out.println("Error: " + error.getMessage());
+            System.out.println("Print value at index error: " + error.getMessage());
+        }
+    }
+
+    private static void removeAndPrintValue(LinkedList list, int index) {
+        try {
+            System.out.println("removed: " + list.removeAt(index).getVal());
+        } catch (IndexOutOfBoundsException error) {
+            System.out.println("Removal Error: " + error.getMessage());
         }
     }
 }
