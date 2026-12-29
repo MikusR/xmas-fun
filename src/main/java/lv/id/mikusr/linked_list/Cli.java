@@ -10,7 +10,7 @@ public class Cli {
         node1.setVal(3);
         System.out.println(linkedList.values());
         linkedList.setHead(node1);
-        linkedList.getHead().setNext(new Node(2));
+        linkedList.getHead().setNext(new Node<>(2));
         linkedList.add(43);
         linkedList.add(42);
         System.out.println(linkedList.values());
