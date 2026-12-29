@@ -17,7 +17,7 @@ public class Cli {
         System.out.println(linkedList.values());
         printFindResult(linkedList, 2);
         printFindResult(linkedList, 52);
-        printValueAtIndex(linkedList, 3);
+        printValueAtIndex(linkedList, 1);
         printSize(linkedList);
         System.out.println(linkedList.values());
         removeAndPrintValue(linkedList, 2);
@@ -27,7 +27,7 @@ public class Cli {
 
         printSize(linkedList);
         System.out.println(linkedList.values());
-        removeAndPrintValue(linkedList, linkedList.getSize());
+        removeAndPrintValue(linkedList, linkedList.getSize()-1);
         System.out.println(linkedList.values());
         printSize(linkedList);
     }
