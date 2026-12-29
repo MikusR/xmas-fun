@@ -1,4 +1,4 @@
-package lv.id.mikusr.linked_list;
+package lv.id.mikusr.datatypes;
 
 import java.util.Objects;
 
@@ -18,7 +18,7 @@ public class LinkedList<T> {
     }
 
     public void add(T val) {
-        Node<T> newNode = new Node<T>(val);
+        Node<T> newNode = new Node<>(val);
         if (this.getHead() == null) {
             this.setHead(newNode);
             return;

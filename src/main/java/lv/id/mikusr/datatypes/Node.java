@@ -1,4 +1,4 @@
-package lv.id.mikusr.linked_list;
+package lv.id.mikusr.datatypes;
 
 public class Node<T> {
     private T val;

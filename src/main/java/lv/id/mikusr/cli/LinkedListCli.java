@@ -1,6 +1,9 @@
-package lv.id.mikusr.linked_list;
+package lv.id.mikusr.cli;
 
-public class Cli {
+import lv.id.mikusr.datatypes.LinkedList;
+import lv.id.mikusr.datatypes.Node;
+
+public class LinkedListCli {
     public static void main(String[] args) {
         LinkedList<Integer> linkedList = new LinkedList<>();
         LinkedList<String> slist = new LinkedList<>();

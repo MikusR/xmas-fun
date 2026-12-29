@@ -8,8 +8,7 @@
    https://hackajob.com/talent/blog/implementing-linked-lists-in-java
 
 2. [ ] Implement an Array List
-   You have to create a singly linked list in Java with basic functionalities like insertion, deletion, traversal, and searching
-   
+  
    https://www.javatpoint.com/arraylist-implementation-in-java
 
    https://www.geeksforgeeks.org/internal-working-of-arraylist-in-java/
